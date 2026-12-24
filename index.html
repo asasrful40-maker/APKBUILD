@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<title>Asasrful Studio</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#172033;--muted:#788397;--line:#e6eaf1;--accent:#4169e1;--accent2:#3154c7;--green:#138a63;--red:#c33d4d;--shadow:0 8px 28px rgba(30,48,85,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;background:#edf1fb;color:#263656;font-weight:650}button.primary{background:var(--accent);color:white}button:hover{filter:brightness(.97)}button:disabled{opacity:.45;cursor:not-allowed}
+header{height:60px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:5}
+.brand{font-size:19px;font-weight:850;letter-spacing:-.5px}.brand span{color:var(--accent)}.head-actions{display:flex;gap:8px;align-items:center}
+main{max-width:1500px;margin:auto;padding:16px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:15px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);min-width:0}
+.sidebar{padding:14px;height:calc(100vh - 92px);position:sticky;top:76px;overflow:auto}
+.section-label{font-size:11px;font-weight:800;color:#929bad;text-transform:uppercase;letter-spacing:1px;margin:12px 7px 9px}
+.project-title{font-weight:750;font-size:15px;padding:8px}.file{width:100%;text-align:left;background:transparent;padding:10px;border-radius:8px;font-weight:550;color:#59657a}.file.active{background:#edf2ff;color:var(--accent);font-weight:750}
+.side-buttons{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.side-buttons button{font-size:12px;padding:9px 5px}
+.content{min-width:0;display:grid;gap:14px}.welcome{padding:17px 19px;display:flex;justify-content:space-between;gap:12px;align-items:center}.welcome h1{font-size:21px;margin:0 0 4px}.muted{color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.stat{padding:14px}.stat b{display:block;font-size:21px;margin-top:5px}.stat small{color:var(--muted)}
+.workspace{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.82fr);gap:12px;min-width:0}
+.editor-panel,.preview-panel{overflow:hidden}.panel-head{height:49px;padding:0 13px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:8px}.panel-head strong{font-size:13px}.toolbar{display:flex;gap:6px}.toolbar button{padding:7px 9px;font-size:11px}
+.editor-tabs{display:flex;border-bottom:1px solid var(--line);padding:0 9px;gap:3px}.tab{background:transparent;border-radius:7px 7px 0 0;padding:10px 12px;color:var(--muted);font-size:12px}.tab.active{color:var(--accent);background:#f1f4ff}
+.editor-wrap{display:flex;height:430px;background:#fbfcff}.gutter{width:38px;flex:none;padding:12px 8px;text-align:right;color:#a1aabc;background:#f3f5fa;font:12px/1.65 ui-monospace,monospace;overflow:hidden;white-space:pre}.code{width:100%;height:100%;resize:none;border:0;outline:0;background:#fbfcff;color:#24314b;padding:12px;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:2;white-space:pre;overflow:auto}
+.preview-frame{width:100%;height:430px;border:0;background:white}.preview-note{padding:8px 12px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.console{overflow:hidden}.console-body{height:116px;overflow:auto;padding:11px 13px;font:12px/1.6 ui-monospace,monospace;color:#536078}.log{padding:2px 0}.log.ok{color:var(--green)}.log.err{color:var(--red)}
+.footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:11px;padding:0 3px 8px}
+input[type=text]{border:1px solid var(--line);border-radius:8px;padding:10px;outline:0;width:100%;color:var(--text);background:#fff}
+.modal-backdrop{position:fixed;inset:0;background:#101a2c66;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}.modal{width:min(430px,100%);padding:19px}.modal h2{font-size:18px;margin:0 0 14px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#17233c;color:#fff;padding:11px 16px;border-radius:9px;display:none;z-index:20;box-shadow:var(--shadow)}
+@media(max-width:900px){main{grid-template-columns:1fr;padding:10px}.sidebar{height:auto;position:static}.side-buttons{grid-template-columns:repeat(4,1fr)}.workspace{grid-template-columns:1fr}.editor-wrap{height:340px}.preview-frame{height:340px}.stats{gap:7px}.stat{padding:10px}}
+@media(max-width:480px){header{padding:0 10px}.head-actions button{padding:8px;font-size:11px}.welcome{align-items:flex-start;flex-direction:column}.welcome h1{font-size:19px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stat b{font-size:18px}.stat small{font-size:10px}.editor-wrap{height:300px}.preview-frame{height:300px}.toolbar button{font-size:10px;padding:7px}.side-buttons button{font-size:10px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">Asasrful<span> Studio</span></div>
+  <div class="head-actions">
+    <button id="newBtn">New Project</button>
+    <button class="primary" id="exportBtn">Export HTML</button>
+  </div>
+</header>
+<main>
+  <aside class="panel sidebar">
+    <div class="section-label">Workspace</div>
+    <div class="project-title" id="projectName">My First Project</div>
+    <div class="section-label">Project Files</div>
+    <button class="file active" data-file="html">index.html</button>
+    <button class="file" data-file="css">style.css</button>
+    <button class="file" data-file="js">script.js</button>
+    <div class="section-label">Project Actions</div>
+    <div class="side-buttons">
+      <button id="saveBtn">Save</button>
+      <button id="importBtn">Import</button>
+      <button id="downloadBtn">Download</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+    <input id="filePicker" type="file" accept=".html,.htm,text/html" hidden>
+    <div class="section-label">Build Information</div>
+    <div class="muted" style="padding:7px;font-size:12px">Browser workspace<br><br>Live preview: Available<br>HTML export: Available<br>Native APK compile: Requires Android build environment</div>
+  </aside>
+  <section class="content">
+    <div class="panel welcome">
+      <div><h1>Build something great.</h1><div class="muted">A lightweight browser-based web app workspace.</div></div>
+      <button class="primary" id="runBtn">Run Preview</button>
+    </div>
+    <div class="stats">
+      <div class="panel stat"><small>Project</small><b id="statProject">1</b><small>Active workspace</small></div>
+      <div class="panel stat"><small>Files</small><b>3</b><small>Editable files</small></div>
+      <div class="panel stat"><small>Preview</small><b style="color:var(--green)">Ready</b><small>Local browser</small></div>
+    </div>
+    <div class="workspace">
+      <div class="panel editor-panel">
+        <div class="panel-head"><strong>Code Editor</strong><div class="toolbar"><button id="formatBtn">Format</button><button id="clearBtn">Clear</button></div></div>
+        <div class="editor-tabs">
+          <button class="tab active" data-file="html">HTML</button><button class="tab" data-file="css">CSS</button><button class="tab" data-file="js">JS</button>
+        </div>
+        <div class="editor-wrap"><div class="gutter" id="gutter">1</div><textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></div>
+      </div>
+      <div class="panel preview-panel">
+        <div class="panel-head"><strong>Live Preview</strong><div class="toolbar"><button id="refreshBtn">Refresh</button></div></div>
+        <iframe class="preview-frame" id="preview" title="Application preview" sandbox="allow-scripts allow-forms"></iframe>
+        <div class="preview-note">Preview runs in an isolated browser frame.</div>
+      </div>
+    </div>
+    <div class="panel console">
+      <div class="panel-head"><strong>Build Console</strong><button id="clearConsoleBtn">Clear Logs</button></div>
+      <div class="console-body" id="console"><div class="log ok">Asasrful Studio initialized.</div><div class="log">Ready. Run Preview to render your web project.</div></div>
+    </div>
+    <div class="footer"><span>Asasrful Studio · Single-file browser IDE</span><span>Local-first · No account required</span></div>
+  </section>
+</main>
+<div class="modal-backdrop" id="modal">
+  <div class="panel modal">
+    <h2>Create a project</h2>
+    <input type="text" id="projectInput" value="My First Project" maxlength="48" placeholder="Project name">
+    <div class="modal-actions"><button id="cancelModal">Cancel</button><button class="primary" id="createProject">Create</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+(function(){
+'use strict';
+const starter={
+html:'<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1.0">\n  <title>My First App</title>\n</head>\n<body>\n  <main class="card">\n    <h1>Welcome to Asasrful</h1>\n    <p>Your first web project is running.</p>\n    <button id="helloButton">Test Button</button>\n    <p id="message"></p>\n  </main>\n</body>\n</html>',
+css:'body {\n  margin: 0;\n  min-height: 100vh;\n  display: grid;\n  place-items: center;\n  background: #f2f5fb;\n  color: #17233c;\n  font-family: Arial, sans-serif;\n}\n.card {\n  width: min(82%, 360px);\n  padding: 28px;\n  border-radius: 18px;\n  background: white;\n  text-align: center;\n  box-shadow: 0 12px 35px #17233c18;\n}\nbutton {\n  padding: 11px 18px;\n  border: 0;\n  border-radius: 9px;\n  color: white;\n  background: #4169e1;\n}' ,
+js:"document.getElementById('helloButton').addEventListener('click', function () {\n  document.getElementById('message').textContent = 'Your JavaScript is working.';\n});"
+};
+let files={...starter},active='html',project='My First Project',projectCount=1;
+const $=id=>document.getElementById(id);
+const editor=$('code'),gutter=$('gutter');
+function log(message,type=''){const row=document.createElement('div');row.className='log '+type;row.textContent=new Date().toLocaleTimeString()+'  '+message;$('console').appendChild(row);$('console').scrollTop=$('console').scrollHeight;}
+function toast(message){const t=$('toast');t.textContent=message;t.style.display='block';clearTimeout(toast.timer);toast.timer=setTimeout(()=>t.style.display='none',2300);}
+function updateGutter(){const count=editor.value.split('\n').length;gutter.textContent=Array.from({length:count},(_,i)=>i+1).join('\n');gutter.scrollTop=editor.scrollTop;}
+function selectFile(file){files[active]=editor.value;active=file;editor.value=files[file];document.querySelectorAll('[data-file]').forEach(el=>el.classList.toggle('active',el.dataset.file===file));updateGutter();}
+function save(){files[active]=editor.value;const data={files,project,projectCount};try{localStorage.setItem('asasrful_studio_project',JSON.stringify(data));log('Project saved in this browser.','ok');toast('Project saved locally');}catch(e){log('Save failed: browser storage unavailable.','err');}}
+function buildDocument(){files[active]=editor.value;let html=files.html;const style='<style>\n'+files.css+'\n</style>';const script='<script>\n'+files.js+'\n<\/script>';if(/<\/head>/i.test(html))html=html.replace(/<\/head>/i,style+'\n</head>');else html=style+html; if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,script+'\n</body>');else html+=script;return html;}
+function run(){try{$('preview').srcdoc=buildDocument();log('Web preview rendered successfully.','ok');}catch(e){log('Preview error: '+e.message,'err');}}
+function download(name,content,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+document.querySelectorAll('[data-file]').forEach(el=>el.addEventListener('click',()=>selectFile(el.dataset.file)));
+editor.addEventListener('input',updateGutter);editor.addEventListener('scroll',()=>gutter.scrollTop=editor.scrollTop);
+editor.addEventListener('keydown',e=>{if(e.key==='Tab'){e.preventDefault();const start=editor.selectionStart,end=editor.selectionEnd;editor.setRangeText('  ',start,end,'end');updateGutter();}});
+$('runBtn').onclick=run;$('refreshBtn').onclick=run;$('saveBtn').onclick=save;
+$('exportBtn').onclick=()=>{download('index.html',buildDocument(),'text/html;charset=utf-8');log('Standalone HTML exported.','ok');};
+$('downloadBtn').onclick=()=>{download('index.html',buildDocument(),'text/html;charset=utf-8');log('HTML file downloaded.','ok');};
+$('clearBtn').onclick=()=>{if(confirm('Clear the current file?')){editor.value='';files[active]='';updateGutter();}};
+$('clearConsoleBtn').onclick=()=>$('console').replaceChildren();
+$('resetBtn').onclick=()=>{if(confirm('Reset all project files to the starter template?')){files={...starter};editor.value=files[active];updateGutter();run();log('Starter project restored.');}};
+$('formatBtn').onclick=()=>{editor.value=editor.value.split('\n').map(line=>line.replace(/[ \t]+$/g,'')).join('\n');files[active]=editor.value;updateGutter();toast('Trailing spaces removed');};
+$('newBtn').onclick=()=>{$('modal').style.display='flex';$('projectInput').value='New Project';$('projectInput').focus();};
+$('cancelModal').onclick=()=>$('modal').style.display='none';
+$('createProject').onclick=()=>{const name=$('projectInput').value.trim();if(!name){toast('Enter a project name');return;}project=name;projectCount++;files={...starter};active='html';editor.value=files.html;$('projectName').textContent=project;$('statProject').textContent=projectCount;$('modal').style.display='none';document.querySelectorAll('[data-file]').forEach(el=>el.classList.toggle('active',el.dataset.file==='html'));updateGutter();run();save();};
+$('importBtn').onclick=()=>$('filePicker').click();
+$('filePicker').onchange=async e=>{const file=e.target.files&&e.target.files[0];if(!file)return;try{const text=await file.text();files.html=text;selectFile('html');project=file.name.replace(/\.(html?|HTML?)$/,'')||project;$('projectName').textContent=project;run();log('Imported '+file.name+'.','ok');}catch(err){log('Import failed: '+err.message,'err');}e.target.value='';};
+try{const saved=localStorage.getItem('asasrful_studio_project');if(saved){const data=JSON.parse(saved);if(data&&data.files&&data.files.html!==undefined){files={...starter,...data.files};project=data.project||project;projectCount=data.projectCount||1;}}}catch(e){log('Saved project could not be restored.','err');}
+$('projectName').textContent=project;$('statProject').textContent=projectCount;editor.value=files.html;updateGutter();run();
+})();
+</script>
+</body>
+</html>
